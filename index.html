@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mindshot - Mental Bouncers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pantalla de Inicio -->
+    <div id="pantalla-inicio" class="pantalla">
+        <h1 class="titulo">MINDSHOT</h1>
+        <p class="subtitulo">Consola del Mentalizador</p>
+        <button id="btn-jugar">JUGAR</button>
+    </div>
+
+    <!-- El Juego (Canvas) -->
+    <div id="contenedor-juego" class="hidden">
+        <div id="interfaz-usuario">
+            <span>Sondas: <span id="contador-sondas">10</span></span>
+            <span>Puntos: <span id="contador-puntos">0</span></span>
+            <!-- CONFIG (nuevo): botón para abrir el panel -->
+            <button id="btn-config" type="button" aria-label="Configuración">⚙</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- CONFIG (nuevo): modal simple -->
+        <div id="config-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Configuración">
+            <div class="config-card">
+                <div class="config-header">
+                    <div class="config-title">CONFIGURACIÓN</div>
+                    <button id="btn-cerrar-config" type="button" aria-label="Cerrar">✕</button>
+                </div>
+                <div class="config-body">
+                    <button id="toggle-music" type="button" class="config-toggle">Música: ON</button>
+                    <button id="toggle-sfx" type="button" class="config-toggle">Efectos: ON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

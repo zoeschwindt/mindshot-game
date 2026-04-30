@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a12;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.pantalla {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+}
+
+.titulo {
+    font-size: 3rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: transparent;
+    color: #ff00ff;
+    border: 2px solid #ff00ff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+#contenedor-juego {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#gameCanvas {
+    background: #050505;
+    display: block;
+}
+
+#interfaz-usuario {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+    color: #ffcc00;
+    pointer-events: none;
+}
+
+/* CONFIG (nuevo): permitir click en el botón sin romper HUD */
+#btn-config {
+    pointer-events: auto;
+    padding: 10px 14px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 255, 255, 0.55);
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.55);
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+#btn-config:hover {
+    border-color: rgba(255, 0, 255, 0.65);
+    color: #ff00ff;
+    text-shadow: 0 0 12px rgba(255, 0, 255, 0.65);
+}
+
+/* CONFIG (nuevo): modal oscuro/neón */
+#config-modal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 10;
+}
+
+.config-card {
+    width: min(92vw, 420px);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 0, 255, 0.45);
+    background: rgba(10, 10, 18, 0.92);
+    box-shadow: 0 0 22px rgba(255, 0, 255, 0.18), 0 0 18px rgba(0, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.config-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.18);
+}
+
+.config-title {
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+}
+
+#btn-cerrar-config {
+    pointer-events: auto;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border-radius: 12px;
+}
+
+.config-body {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+}
+
+.config-toggle {
+    pointer-events: auto;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+}
+
+/* CONFIG (nuevo): estado visual OFF */
+.config-toggle.is-off {
+    color: rgba(224, 224, 224, 0.85);
+    border-color: rgba(224, 224, 224, 0.35);
+    text-shadow: none;
+    opacity: 0.9;
+}
